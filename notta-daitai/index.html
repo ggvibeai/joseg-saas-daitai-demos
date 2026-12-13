@@ -45,8 +45,14 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意：</strong>
-        本アプリは<strong>ブラウザ内完結・外部送信なし</strong>で動作します（データはお使いのブラウザまたは任意で指定したローカルフォルダに保存されます）。音声ファイルの自動文字起こし機能は搭載しておらず、<strong>Whisper・Gemini・OS標準の音声入力等を併用して作成した文字起こしテキストを貼り付けて整理・ToDo管理する</strong>運用を想定しています。ご利用は自己責任となり、個別サポート対象外です。
+        <strong>ご利用前の注意（Web体験版＋ブラウザ音声機能）：</strong>
+        本アプリは<strong>ブラウザ内完結・外部送信なし</strong>で動作します（データはブラウザまたは任意で指定したローカルフォルダに保存されます）。Chrome／Edge等ではフォーム内の<strong
+          >「🎙️ リアルタイム音声文字起こし」</strong
+        >および<strong>「⏺️ 音声録音ダウンロード」</strong
+        >をその場で試せます。音声ファイルをGoogleドライブへ置くだけで自動文字起こし・AI要約・ToDo抽出まで自動化したい場合は、<strong
+          >配布ソースコード同梱の
+          <code>transcribe-summarize-gas.gs</code>（Googleドライブ＋GAS＋Gemini API）</strong
+        >を自分の環境へ設定してご利用ください。
       </div>
 
       <nav class="tab-nav" aria-label="メインナビゲーション">
@@ -251,10 +257,22 @@
 
               <div class="field-group form-full">
                 <label class="field-label" for="inputTranscript">文字起こし・要点メモ</label>
+                <div class="voice-toolbar" id="voiceToolbar">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnSpeechToggle">
+                    🎙️ リアルタイム文字起こし開始
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnRecordToggle">
+                    ⏺️ 音声を録音して保存
+                  </button>
+                  <span class="voice-status" id="voiceStatus" aria-live="polite"
+                    >待機中（Chrome／Edge対応・ブラウザ標準機能）</span
+                  >
+                </div>
+                <div class="voice-interim hidden" id="voiceInterim" aria-live="polite"></div>
                 <textarea
                   id="inputTranscript"
                   rows="6"
-                  placeholder="WhisperやGemini等の音声入力・文字起こしテキスト、または会議の要点メモを貼り付けてください。"
+                  placeholder="上の「🎙️ リアルタイム文字起こし開始」で話すか、Whisper・Gemini・GAS等で書き起こしたテキストを貼り付けてください。"
                 ></textarea>
               </div>
 

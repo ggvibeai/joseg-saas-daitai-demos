@@ -1745,6 +1745,168 @@
     })
     document.getElementById("reseedSampleBtn").addEventListener("click", reseedSampleData)
     document.getElementById("resetAllDataBtn").addEventListener("click", resetAllData)
+
+    // Voice transcription (Web Speech API) & audio recording (MediaRecorder API)
+    initVoiceControls()
+  }
+
+  function initVoiceControls() {
+    const speechBtn = document.getElementById("btnSpeechToggle")
+    const recordBtn = document.getElementById("btnRecordToggle")
+    const statusEl = document.getElementById("voiceStatus")
+    const interimEl = document.getElementById("voiceInterim")
+    const transcriptEl = document.getElementById("inputTranscript")
+    if (!speechBtn || !recordBtn || !statusEl || !transcriptEl) return
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
+    let recognition = null
+    let isListening = false
+
+    if (!SpeechRecognition) {
+      speechBtn.disabled = true
+      speechBtn.title = "このブラウザはWeb Speech APIに非対応です（Chrome／Edge推奨）"
+    } else {
+      speechBtn.addEventListener("click", () => {
+        if (isListening) {
+          isListening = false
+          if (recognition) recognition.stop()
+          speechBtn.textContent = "🎙️ リアルタイム文字起こし開始"
+          speechBtn.classList.remove("is-recording")
+          statusEl.textContent = "文字起こしを停止しました"
+          if (interimEl) {
+            interimEl.textContent = ""
+            interimEl.classList.add("hidden")
+          }
+          return
+        }
+
+        recognition = new SpeechRecognition()
+        recognition.lang = "ja-JP"
+        recognition.continuous = true
+        recognition.interimResults = true
+
+        recognition.onstart = () => {
+          isListening = true
+          speechBtn.textContent = "⏹️ 文字起こしを停止"
+          speechBtn.classList.add("is-recording")
+          statusEl.textContent = "認識中…マイクに向かって話すと下欄へ自動追記されます"
+        }
+
+        recognition.onresult = (event) => {
+          let finalChunk = ""
+          let interimChunk = ""
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const text = event.results[i][0].transcript
+            if (event.results[i].isFinal) {
+              finalChunk += text
+            } else {
+              interimChunk += text
+            }
+          }
+          if (finalChunk) {
+            const now = new Date()
+            const hh = String(now.getHours()).padStart(2, "0")
+            const mm = String(now.getMinutes()).padStart(2, "0")
+            const prefix = transcriptEl.value.trim() ? "\n" : ""
+            transcriptEl.value += `${prefix}[${hh}:${mm}] ${finalChunk.trim()}`
+            transcriptEl.scrollTop = transcriptEl.scrollHeight
+          }
+          if (interimEl) {
+            if (interimChunk) {
+              interimEl.textContent = `認識中：${interimChunk}`
+              interimEl.classList.remove("hidden")
+            } else {
+              interimEl.textContent = ""
+              interimEl.classList.add("hidden")
+            }
+          }
+        }
+
+        recognition.onerror = (event) => {
+          statusEl.textContent = `音声認識エラー（${event.error}）：マイク権限をご確認ください`
+        }
+
+        recognition.onend = () => {
+          if (isListening) {
+            try {
+              recognition.start()
+            } catch (_) {
+              isListening = false
+              speechBtn.textContent = "🎙️ リアルタイム文字起こし開始"
+              speechBtn.classList.remove("is-recording")
+            }
+          }
+        }
+
+        try {
+          recognition.start()
+        } catch (err) {
+          statusEl.textContent = "マイクを起動できませんでした。ブラウザの権限をご確認ください。"
+        }
+      })
+    }
+
+    let mediaRecorder = null
+    let audioChunks = []
+    let activeStream = null
+    let isRecordingAudio = false
+
+    recordBtn.addEventListener("click", async () => {
+      if (isRecordingAudio && mediaRecorder) {
+        mediaRecorder.stop()
+        return
+      }
+      if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia ||
+        !window.MediaRecorder
+      ) {
+        showToast("このブラウザは音声録音（MediaRecorder）に非対応です")
+        return
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        audioChunks = []
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : ""
+        mediaRecorder = mimeType
+          ? new MediaRecorder(activeStream, { mimeType })
+          : new MediaRecorder(activeStream)
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data)
+        }
+
+        mediaRecorder.onstop = () => {
+          isRecordingAudio = false
+          recordBtn.textContent = "⏺️ 音声を録音して保存"
+          recordBtn.classList.remove("is-recording")
+          if (activeStream) {
+            activeStream.getTracks().forEach((t) => t.stop())
+            activeStream = null
+          }
+          if (audioChunks.length > 0) {
+            const blob = new Blob(audioChunks, { type: mimeType || "audio/webm" })
+            const url = URL.createObjectURL(blob)
+            const a = document.createElement("a")
+            const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")
+            a.href = url
+            a.download = `meeting-audio-${stamp}.webm`
+            a.click()
+            setTimeout(() => URL.revokeObjectURL(url), 3000)
+            statusEl.textContent = "録音ファイルを保存しました（配布GASフォルダへ投入可能）"
+            showToast("録音ファイル（.webm）をダウンロードしました")
+          }
+        }
+
+        mediaRecorder.start()
+        isRecordingAudio = true
+        recordBtn.textContent = "⏹️ 録音を終了して保存"
+        recordBtn.classList.add("is-recording")
+        statusEl.textContent = "録音中…停止すると音声ファイル（.webm）をPCへ保存します"
+      } catch (err) {
+        statusEl.textContent = "マイクへのアクセスが拒否されました。ブラウザ設定をご確認ください。"
+      }
+    })
   }
 
   /* ---------- Init ---------- */
