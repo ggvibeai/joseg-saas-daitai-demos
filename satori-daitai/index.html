@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>リード獲得経路・ナーチャリング管理台帳｜SATORI代替・動作体験版</title>
+    <title>リード獲得経路・ナーチャリング管理台帳｜SATORI代替・Web体験版（UIサンプル）</title>
     <meta
       name="description"
-      content="SATORI代替として使えるリード獲得経路・ナーチャリング管理台帳のブラウザ完結・無料動作体験版です。"
+      content="SATORI代替として使えるリード獲得経路・ナーチャリング管理台帳のWeb体験版（UIサンプル・外部送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">SATORI代替・無料体験版</span>
+          <span class="brand-badge">SATORI代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">リード獲得経路・ナーチャリング管理台帳</h1>
         </div>
         <div class="btn-row">
@@ -34,9 +34,14 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        匿名ユーザーへの自動ポップアップ表示やWeb広告DMP連携は含みませんが、実名リードの獲得経路整理・ナーチャリング進捗管理のたたき台としてすぐにお試しいただけます。
+        <strong>Web体験版（UIサンプル）・外部送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。入力データはお使いのブラウザ内（localStorage）だけに保存され、外部サーバーへは一切送信されません。
+        <strong
+          >実際にWebフォーム送信や資料DLクリック計測からの実名リード自動登録・スコア加算・MQL即時通知（メール／Slack）・自動フォローメール送信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>lead-nurturing-gas.gs</code
+          >（Googleスプレッドシート＋GAS）と手順書（<code>README.md</code>）を自分の環境へ設定してご利用ください。</strong
+        >
+        なお、匿名ユーザーへのCookie行動トラッキングや自動ポップアップ・広告DMP連携は含まれません。
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">

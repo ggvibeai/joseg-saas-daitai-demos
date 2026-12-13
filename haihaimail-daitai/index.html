@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>法人メール配信文面＆取引先リスト・配信履歴ボード｜配配メール代替・動作体験版</title>
+    <title>
+      法人メール配信文面＆取引先リスト・配信履歴ボード｜配配メール代替・Web体験版（UIサンプル）
+    </title>
     <meta
       name="description"
-      content="配配メールの代替として、法人向けメール配信文面の作成・差し込みプレビュー・取引先配信グループ管理・署名管理・配信履歴管理をブラウザ内完結で体験できる無料デモアプリです。"
+      content="配配メール代替として使える法人メール配信文面＆取引先リスト・配信履歴ボードのWeb体験版（UIサンプル・外部メール送信なし）です。"
     />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="stylesheet" href="./style.css" />
@@ -15,7 +17,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">配配メール代替・無料体験版</span>
+          <span class="brand-badge">配配メール代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">法人メール配信文面＆取引先リスト・配信履歴ボード</h1>
         </div>
         <div class="btn-row">
@@ -44,10 +46,13 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用上の注意（動作体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ送信されません（お使いのブラウザまたは選択フォルダ内に保存されます）。また、本デモは配信企画・文面・取引先リスト・署名の管理とコピー体験用であり、<strong>実際のメール一斉配信機能は含まれていません</strong>。実運用で一斉配信を行う場合は、<strong
-          >Resend や Amazon SES 等の配信API連携</strong
-        >が別途必要です。
+        <strong>Web体験版（UIサンプル）・外部メール送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。公開Webページのため安全上、外部へのメール送信やAPIキー入力は行えず、入力データはブラウザ内（または選択したPCフォルダ内）だけに保存されます。
+        <strong
+          >実際に自分の環境から取引先グループへの予約メール配信・署名付与・履歴記録まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>mail-delivery-gas.gs</code>（Googleスプレッドシート＋GAS：GmailApp無料枠／Resend
+          API対応）と設定手順書（<code>README.md</code>）をご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="メインナビゲーション">
@@ -464,9 +469,10 @@
           <a href="/ai-monetize-lab">AIマネタイズラボ</a>
         </div>
         <div class="footer-disclaimer">
-          ※本アプリはブラウザ内完結の無料動作体験版です。入力データは外部サーバーへ送信されません。実際の法人メール一斉配信を行うには、Resend
-          や Amazon SES
-          等の配信API連携および送信ドメイン認証（SPF/DKIM/DMARC）設定が別途必要です。本ツールの利用は自己責任とし、個別サポートおよび動作保証の対象外となります。
+          ※本アプリはWeb体験版（UIサンプル・外部メール送信なし）です。入力データはブラウザ内（または選択フォルダ内）にのみ保存され、外部サーバーへ送信されません。自分の環境から実際に法人メール配信まで動かす場合は、無料配布ソースコードに同梱の
+          <code>mail-delivery-gas.gs</code>（Googleスプレッドシート＋GAS：GmailApp無料枠／Resend
+          API対応）と <code>README.md</code>
+          をご設定ください。本ツールの利用は自己責任とし、個別サポートおよび動作保証の対象外となります。
         </div>
       </div>
     </footer>

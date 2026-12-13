@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>メルマガ読者・ステップ配信設計台帳｜MyASP代替・動作体験版</title>
+    <title>メルマガ読者・ステップ配信設計台帳｜MyASP代替・Web体験版（UIサンプル）</title>
     <meta
       name="description"
-      content="MyASP（マイスピー）代替として使えるメルマガ読者・ステップ配信設計台帳のブラウザ完結・無料動作体験版です。"
+      content="MyASP（マイスピー）代替として使えるメルマガ読者・ステップ配信設計台帳のWeb体験版（UIサンプル・外部メール送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">MyASP代替・無料体験版</span>
+          <span class="brand-badge">MyASP代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">メルマガ読者・ステップ配信設計台帳</h1>
         </div>
         <div class="btn-row">
@@ -34,9 +34,13 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        なお、実際のメール自動一斉配信や独自ドメインSPF/DKIM配信サーバー機能は含みません（社内の読者台帳・ステップ配信設計のたたき台としてご活用ください）。
+        <strong>Web体験版（UIサンプル）・外部メール送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。公開Webページのため安全上、外部へのメール送信やAPIキー入力は行えず、入力データはブラウザ内（localStorage）だけに保存されます。
+        <strong
+          >実際に自分の環境から読者登録日連動のステップメール自動送信・予約一斉配信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>mail-delivery-gas.gs</code>（Googleスプレッドシート＋GAS：GmailApp無料枠／Resend
+          API対応）と設定手順書（<code>README.md</code>）をご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">
