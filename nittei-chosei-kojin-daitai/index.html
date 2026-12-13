@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>日程調整・予約ページ ひとり用（Calendly / TimeRex代替・体験版）</title>
+    <title>日程調整・予約ページ ひとり用（Calendly / TimeRex代替・Web体験版 UIサンプル）</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">Calendly / TimeRex代替・体験版</span>
+          <span class="brand-badge">Calendly / TimeRex代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">日程調整・予約ページ（ひとり用）</h1>
         </div>
         <span class="save-pill" id="saveStatus">ローカル保存中</span>
@@ -26,8 +26,13 @@
     </header>
 
     <div class="notice" role="note">
-      <strong>体験版のご注意：</strong
-      >このURLをお客様へ送っても届きません。ブラウザ内だけで動く体験版で、データはこの端末の中（localStorage）にだけ保存され、外部へは一切送信されません。
+      <strong>Web体験版（UIサンプル）・外部送信なし：</strong
+      >この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。公開Webページのため安全上、Googleカレンダー連携やメール自動送信は行えず、このURLをお客様へ送っても予約は届きません（入力データはブラウザ内
+      localStorage のみに保存）。<strong
+        >実際にGoogleカレンダー空き枠照会・ダブルブッキング防止予約確定・確定＆前日リマインド自動送信まで動かしたい場合は、無料配布ソースコードに同梱の
+        <code>booking-calendar-gas.gs</code>
+        と手順書（<code>README.md</code>）を自分のGoogle環境へ配置してご利用ください。</strong
+      >
     </div>
 
     <main class="app-main">

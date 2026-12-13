@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>商談・面談の日程調整＆空き枠管理ボード｜Calendly代替・動作体験版</title>
+    <title>商談・面談の日程調整＆空き枠管理ボード｜Calendly代替・Web体験版（UIサンプル）</title>
     <meta
       name="description"
-      content="Calendly代替として使える商談・面談の日程調整＆空き枠管理ボードのブラウザ完結・無料動作体験版です。"
+      content="Calendly代替として使える商談・面談の日程調整＆空き枠管理ボードのWeb体験版（UIサンプル・外部送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">Calendly代替・無料体験版</span>
+          <span class="brand-badge">Calendly代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">商談・面談の日程調整＆空き枠管理ボード</h1>
         </div>
         <div class="btn-row">
@@ -43,10 +43,14 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        また、<strong>このURLを相手へ送っても予約は届きません</strong>（社外向けの自動予約受付やリアルタイム同期など本番化にはクラウドDB接続が必要です）。
-        社内での日程台帳テストや自作のたたき台としてご活用ください（自己責任・個別サポート対象外）。
+        <strong>Web体験版（UIサンプル）・外部送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。公開Webページのため安全上、外部サーバーへの送信・Googleカレンダー連携・自動メール送信は行えず、<strong>このURLをお客様へ送っても予約は届きません</strong>（入力データはブラウザ内
+        localStorage または指定PCフォルダだけに保存されます）。
+        <strong
+          >実際にGoogleカレンダー空き枠のリアルタイム照会・LockServiceによるダブルブッキング防止予約確定・確定＆前日リマインドメール自動送信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>booking-calendar-gas.gs</code>
+          と設定手順書（<code>README.md</code>）を自分のGoogle環境へ配置してご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">

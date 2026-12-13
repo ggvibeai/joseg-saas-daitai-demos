@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>教室・レッスン予約＆回数券管理ボード｜Coubic（クービック）代替・動作体験版</title>
+    <title>教室・レッスン予約＆回数券管理ボード｜Coubic代替・Web体験版（UIサンプル）</title>
     <meta
       name="description"
       content="Coubic（クービック）代替として使える教室・レッスン予約＆回数券管理ボードのブラウザ完結・無料動作体験版です。"
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">Coubic代替・無料体験版</span>
+          <span class="brand-badge">Coubic代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">教室・レッスン予約＆回数券管理ボード</h1>
         </div>
         <div class="btn-row">
@@ -34,9 +34,12 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        ヨガ・英会話・ピラティス・個別指導などの少人数教室における「レッスン予約」と「回数券の残回数管理」を1画面でテストできるたたき台です。
+        <strong>Web体験版（UIサンプル）・外部予約送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。入力データはブラウザ内（localStorage）だけに保存され、外部サーバーへは一切送信されません（<strong>このURLを生徒さんへ送っても教室へ予約は届きません</strong>）。<strong
+          >自分のGoogleカレンダーと連携して空き枠リアルタイム判定・回数券の自動消化カウント・残1回更新アラート・確定＆前日リマインドメール自動送信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>booking-calendar-gas.gs</code
+          >（Googleスプレッドシート＋GAS）と公式設定手順（<code>README.md</code>）を自分のGoogle環境へ設定してご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">

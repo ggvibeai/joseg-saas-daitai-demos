@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>セミナー・勉強会申込＆出席管理台帳｜Peatix代替・動作体験版</title>
+    <title>セミナー・勉強会申込＆出席管理台帳｜Peatix代替・Web体験版（UIサンプル）</title>
     <meta
       name="description"
-      content="Peatix代替として使えるセミナー・勉強会申込＆出席管理台帳のブラウザ完結・無料動作体験版です。"
+      content="Peatix代替として使えるセミナー・勉強会申込＆出席管理台帳のWeb体験版（UIサンプル・外部送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">Peatix代替・無料体験版</span>
+          <span class="brand-badge">Peatix代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">セミナー・勉強会申込＆出席管理台帳</h1>
         </div>
         <div class="btn-row">
@@ -35,9 +35,13 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        セミナー申込者の名簿管理・入金確認・当日の出席チェック・開催回別集計のたたき台としてご活用ください（社外決済はStripe等と連携して本番化します）。
+        <strong>Web体験版（UIサンプル）・外部送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。公開Webページのため安全上、外部へのメール送信や決済処理は行えず、入力データはブラウザ内（localStorage）だけに保存されます。
+        <strong
+          >実際に公開申込フォーム・LockServiceによる定員＆キャンセル待ち自動切替・Stripe決済リンク誘導＆入金確認ステータス連携・確定／前日リマインド／終了後アンケートメール自動送信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>event-checkin-gas.gs</code>
+          と設定手順書（<code>README.md</code>）を自分のGoogle環境へ配置してご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">

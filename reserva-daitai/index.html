@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>イベント・教室予約＆受付台帳｜RESERVA代替デモ（広告なし・件数上限なし）</title>
+    <title>イベント・教室予約＆受付台帳｜RESERVA代替・Web体験版（UIサンプル）</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="app-header no-print">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">予約件数上限なし・広告なし</span>
+          <span class="brand-badge">RESERVA代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title" id="header-org-name">ひだまりカルチャー＆セミナー受付台帳</h1>
         </div>
         <div class="header-kpi" id="header-kpi" aria-label="全体の集計"></div>
@@ -32,9 +32,13 @@
 
     <main class="app-main">
       <div class="notice-banner no-print" role="note">
-        <strong>ご利用上の注意（ローカル動作版）：</strong>
-        入力データはお使いのブラウザ内（または「⚙️
-        データ管理」で連携したPC内フォルダ）だけに保存され、外部サーバーへは一切送信されません。<strong>このURLをお客様へ送っても主催者側には申込が届かない</strong>ため、電話・LINE・メール・窓口での代理入力や当日受付台帳としてご活用ください。
+        <strong>Web体験版（UIサンプル）・外部予約送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。入力データはお使いのブラウザ内（または「⚙️
+        データ管理」で連携したPC内フォルダ）だけに保存され、外部サーバーへは一切送信されません（<strong>このURLをお客様へ送っても主催者側には申込が届きません</strong>）。<strong
+          >自分のGoogleカレンダーと連携して定員制イベントの残席管理・定員超過防止・キャンセル待ち受付・確定＆前日リマインドメール自動送信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>booking-calendar-gas.gs</code
+          >（Googleスプレッドシート＋GAS）と公式設定手順（<code>README.md</code>）を自分のGoogle環境へ設定してご利用ください。</strong
+        >
       </div>
 
       <section id="tab-apply" class="tab-panel"></section>
@@ -52,7 +56,9 @@
         </div>
         <div class="footer-disclaimer">
           <strong>免責事項・ご利用上の注意：</strong>
-          本アプリは無料体験・社内／教室内での受付台帳として公開している参考アプリです。入力されたデータはご利用のブラウザ内、またはお客様が選択したパソコン内のフォルダにのみ保存され、開発者のサーバーへ送信されることはありません。ブラウザ履歴の削除等による消失を防ぐため、PCフォルダ自動保存または定期的なJSONバックアップをご利用ください。外部のお客様から24時間同時にネット申込を受け付ける本番運用には、別途クラウドデータベースの接続が必要です。本アプリの利用により生じたデータ消失・予約トラブル・損害等について、開発者（ジョセG／合同会社オートDXラボ）は一切の責任を負いません。無償公開のため個別サポートには対応しておりません。
+          本アプリは無料体験（UIサンプル）・社内／教室内での受付台帳として公開している参考アプリです。入力されたデータはご利用のブラウザ内、またはお客様が選択したパソコン内のフォルダにのみ保存され、開発者のサーバーへ送信されることはありません。自分のGoogleカレンダーと連携して定員制イベントの残席判定・自動受付・リマインドメール送信まで動かす場合は、無料配布ソースコードに同梱の
+          <code>booking-calendar-gas.gs</code> と <code>README.md</code>
+          をご自身のGoogle環境へ配置してご利用ください。ブラウザ履歴の削除等による消失を防ぐため、PCフォルダ自動保存または定期的なJSONバックアップをご利用ください。事前カード決済連動やZoom自動発行等が必要な場合は既存サービス（本家RESERVA等）をご利用ください。本アプリの利用により生じたデータ消失・予約トラブル・損害等について、開発者（ジョセG／合同会社オートDXラボ）は一切の責任を負いません。無償公開のため個別サポートには対応しておりません。
         </div>
       </div>
     </footer>
