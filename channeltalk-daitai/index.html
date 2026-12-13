@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FAQ即検索＆問い合わせ対応ノート｜チャネルトーク代替・動作体験版</title>
+    <title>FAQ即検索＆問い合わせ対応ノート｜チャネルトーク代替・Web体験版（UIサンプル）</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -11,7 +11,7 @@
       <div class="header-inner">
         <div class="brand-area">
           <span class="brand-title">FAQ即検索＆問い合わせ対応ノート</span>
-          <span class="brand-badge">チャネルトーク代替・無料体験版</span>
+          <span class="brand-badge">チャネルトーク代替・Web体験版（UIサンプル）</span>
         </div>
         <nav class="main-tabs" id="main-tabs" aria-label="メインメニュー">
           <button type="button" class="tab-btn active" data-tab="builder">
@@ -26,12 +26,14 @@
 
     <div class="notice-banner" role="note" aria-label="ご利用上の注意">
       <div class="notice-banner-inner">
-        <span class="notice-tag">ブラウザ内保存・外部送信なし</span>
+        <span class="notice-tag">Web体験版（UIサンプル）・外部送信なし</span>
         <span class="notice-text">
-          入力データはお使いのブラウザ内（または選んだPCフォルダ）だけに保存され、外部サーバーへ送信されません。
+          この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。入力データはお使いのブラウザ内（または選んだPCフォルダ）だけに保存され、外部サーバーへ送信されません。
           <strong
-            >このURLをお客様へ送ってもリアルタイムチャットには繋がらず、社内に問い合わせは届きません</strong
-          >（メール・LINE・電話・フォーム等で届いた質問に対して、スタッフがFAQ検索・定型返信生成・対応記録を行う社内ツール／体験版です）。
+            >自分のGmail受信箱の5分おき自動取込・Webチャット受付・二重返信防止ロック付き返信・Slack即時通知まで動かしたい場合は、無料配布ソースコードに同梱の
+            <code>support-inbox-gas.gs</code
+            >（Googleスプレッドシート＋GAS）と手順書（<code>README.md</code>）をご自身のGoogle環境へ配置してご利用ください。</strong
+          >
         </span>
       </div>
     </div>
@@ -69,7 +71,11 @@
         </div>
         <div class="footer-disclaimer">
           <strong>免責事項・ご利用上の注意：</strong>
-          本アプリは無料体験・社内対応台帳用の参考アプリです。入力されたデータはご利用のブラウザ内、またはお客様が選択したパソコン内のフォルダにのみ保存され、開発者のサーバーへ送信されることはありません。ブラウザの履歴削除等による消失を防ぐため、PCフォルダ自動保存または定期的なJSONバックアップをご利用ください。Webサイト上のリアルタイム有人チャット窓、ECカート購入履歴の自動紐付け、自動ポップアップ配信などの機能は含まれておらず、これらが必要な場合は既存のチャット接客ツール（チャネルトーク等）の継続利用または別途クラウド基盤の構築が必要です。本アプリの利用により生じたデータ消失・対応漏れ・損害等について、開発者（ジョセG／合同会社オートDXラボ）は一切の責任を負いません。無償公開のため個別サポートには対応しておりません。
+          本アプリは無料体験（UIサンプル）・社内対応台帳用の参考アプリです。公開Webページのため安全上APIキーやWebhook
+          URLは入力できず、入力されたデータはご利用のブラウザ内、またはお客様が選択したパソコン内のフォルダにのみ保存され、開発者のサーバーへ送信されることはありません。自分の環境でGmail自動取込・Webチャット受付（<code>doPost</code>）・返信送信・Slack通知を動かす場合は、無料配布ソースコード同梱の
+          <code>support-inbox-gas.gs</code> と
+          <code>README.md</code>
+          をご利用ください。リアルタイム双方向チャットやECカート購入履歴の自動紐付け等が必要な場合は、Chatwoot（OSS）または本家チャネルトークをご利用ください。本アプリの利用により生じたデータ消失・対応漏れ・損害等について、開発者（ジョセG／合同会社オートDXラボ）は一切の責任を負いません。無償公開のため個別サポートには対応しておりません。
         </div>
       </div>
     </footer>

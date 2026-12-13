@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>問い合わせメール担当者割当＆進捗台帳｜メールディーラー代替・動作体験版</title>
+    <title>
+      問い合わせメール担当者割当＆進捗台帳｜メールディーラー代替・Web体験版（UIサンプル）
+    </title>
     <meta
       name="description"
-      content="メールディーラー代替として使える問い合わせメール担当者割当＆進捗台帳のブラウザ完結・無料動作体験版です。"
+      content="メールディーラー代替として使える問い合わせメール担当者割当＆進捗台帳のWeb体験版（UIサンプル・外部送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -14,7 +16,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">メールディーラー代替・無料体験版</span>
+          <span class="brand-badge">メールディーラー代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">問い合わせメール担当者割当＆進捗台帳</h1>
         </div>
         <div class="btn-row">
@@ -34,9 +36,13 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        ECモール受注メールの自動取込や複数スタッフ間のリアルタイム共有など本番化にはクラウドDB・メールサーバー連携が必要です。担当者割当と進捗管理の検証用たたき台としてご活用ください。
+        <strong>Web体験版（UIサンプル）・外部送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。入力データはお使いのブラウザ内だけに保存され、外部サーバーへ一切送信されません。
+        <strong
+          >自分のGmail受信箱の5分おき自動取込・二重返信防止ロック＆承認待ちガード付き返信・Slack即時通知まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>support-inbox-gas.gs</code
+          >（Googleスプレッドシート＋GAS）と手順書（<code>README.md</code>）をご自身のGoogle環境へ配置してご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">

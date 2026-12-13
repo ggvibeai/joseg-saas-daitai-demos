@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      複数チャネル問い合わせ＆二重返信防止ステータス管理ボード｜Re:lation代替・動作体験版
+      複数チャネル問い合わせ＆二重返信防止ステータス管理ボード｜Re:lation代替・Web体験版（UIサンプル）
     </title>
     <meta
       name="description"
-      content="メール・LINE・ECモール・電話の問い合わせを一元管理し、担当者割り当て・承認フローで二重返信を防ぐRe:lation代替の無料ブラウザ動作体験版です。"
+      content="メール・LINE・ECモール・電話の問い合わせを一元管理し、担当者割り当て・承認フローで二重返信を防ぐRe:lation代替のWeb体験版（UIサンプル・外部送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -16,7 +16,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">Re:lation代替・無料体験版</span>
+          <span class="brand-badge">Re:lation代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">複数チャネル問い合わせ＆二重返信防止ステータス管理ボード</h1>
         </div>
         <div class="btn-row">
@@ -48,8 +48,12 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用上の注意：</strong>
-        本ツールは<strong>ブラウザ内完結</strong>で動作し、入力データの<strong>外部送信は一切行いません</strong>（このURLをお客様へ送っても問い合わせは届きません）。メール・LINE・ECモールの自動受信や返信送信を統合するには別途API接続（GAS・Webhook・外部連携など）が必要です。実務利用は<strong>自己責任</strong>とし、<strong>個別サポート対象外</strong>となります。
+        <strong>Web体験版（UIサンプル）・外部送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。入力データはブラウザ内（または指定PCフォルダ）のみに保存され、<strong>外部送信は一切行いません</strong>。<strong
+          >自分のGmail受信箱の5分おき自動取込・二重返信防止ロック＆承認待ちガード付き返信・Slack即時通知まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>support-inbox-gas.gs</code
+          >（Googleスプレッドシート＋GAS）と手順書（<code>README.md</code>）をご自身のGoogle環境へ配置してご利用ください。</strong
+        >実務利用は<strong>自己責任</strong>とし、<strong>個別サポート対象外</strong>となります。
       </div>
 
       <nav class="tab-nav" aria-label="メインナビゲーション">
@@ -509,7 +513,10 @@
           <a href="/ai-monetize-lab">AIマネタイズラボ</a>
         </div>
         <div class="footer-disclaimer">
-          本アプリはブラウザ内で完結する動作体験版です。入力データは端末内のみに保存され、外部サーバーへの送信は行われません。メール・LINE・ECモールの自動受信統合や実送信には別途API接続が必要です。本ツールの利用による損害等については自己責任とし、個別サポートは対象外となります。
+          本アプリは無料体験（UIサンプル）です。入力データは端末内のみに保存され、外部サーバーへの送信は行われません。自分の環境でGmail自動取込・二重返信防止＆承認待ちガード付き返信・Slack即時通知を動かす場合は、無料配布ソースコード同梱の
+          <code>support-inbox-gas.gs</code> と
+          <code>README.md</code>
+          をご利用ください。本ツールの利用による損害等については自己責任とし、個別サポートは対象外となります。
         </div>
       </div>
     </footer>
