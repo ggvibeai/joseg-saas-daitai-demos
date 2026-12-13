@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SNS予約投稿カレンダー＆マルチチャネル下書きボード｜Buffer代替・動作体験版</title>
+    <title>SNS予約投稿カレンダー＆マルチチャネル下書きボード｜Buffer代替・UIサンプル（無料体験版）</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">Buffer代替・無料体験版</span>
+          <span class="brand-badge">Buffer代替・UIサンプル（無料体験版）</span>
           <h1 class="brand-title">SNS予約投稿カレンダー＆マルチチャネル下書きボード</h1>
         </div>
         <div class="btn-row">
@@ -39,12 +39,8 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用上の注意：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力した投稿案やアカウント設定は外部サーバーへ一切送信されません（ブラウザ内保存／任意でローカルフォルダ自動保存）。なお、X・Instagram・Threads・LinkedIn・Facebook
-        等の<strong
-          >各SNSへの自動投稿を実行するには、各社の公式API連携またはGAS（Google Apps
-          Script）連携が必要</strong
-        >です。本体験版は投稿企画・下書き管理・予約スケジュール整理・本文ワンクリックコピーまでを無料でお試しいただけます。
+        <strong>ご利用上の注意（UIサンプル）：</strong>
+        本画面は<strong>ソースコードを入手して使う際のUI（管理画面）サンプル</strong>です。公開Webページのため安全上APIキーは入力できません。X・Threads・Instagram等への<strong>定時自動投稿まで実際に動かす場合は、配布ソースコード内のGASコード（<code>auto-post-gas.gs</code>）＋各SNSの公式APIキー設定</strong>をご利用ください（<a href="/static/code-request/#app=buffer" target="_blank" rel="noopener">配布ソースコード一式を無料で受け取る</a>）。なお、本画面の入力データはブラウザ内（または任意で選択したローカルフォルダ）のみに保存され、外部サーバーへは一切送信されません。
       </div>
 
       <nav class="tab-nav" aria-label="メイン機能タブ">
@@ -483,11 +479,10 @@
           <a href="/ai-monetize-lab">AIマネタイズラボ トップ</a>
         </div>
         <div class="footer-disclaimer">
-          ※本アプリはブラウザ内完結の無料体験版です。入力データはお客様のブラウザまたは選択したローカルフォルダのみに保存され、外部サーバーへ送信されません。<br />
-          ※各SNS（X / Instagram / Threads / LinkedIn / Facebook
-          等）への自動投稿を行うには、各サービスの公式APIまたはGAS（Google Apps
-          Script）連携の実装が別途必要です。<br />
-          ※本ツールの利用・データ管理は自己責任でお願いいたします。重要なデータは定期的にJSONまたはCSV形式でバックアップしてください。なお、本体験版およびカスタマイズに関する個別サポートは対象外です。
+          ※本画面はソースコードを入手して使う際のUI（管理画面）サンプルです。公開Webページのため安全上APIキーは入力できず、入力データはお客様のブラウザまたは選択したローカルフォルダのみに保存されます（外部サーバーへ送信されません）。<br />
+          ※各SNS（X / Threads / Instagram
+          等）への定時自動投稿まで実際に動かす場合は、配布ソースコード内に同梱のGASコード（auto-post-gas.gs）と設定手順（README.md）を使い、ご自身の環境へ各SNSの公式APIキーを設定してご利用ください。<br />
+          ※本ツールの利用・APIキー管理・データ管理は自己責任でお願いいたします。重要なデータは定期的にJSONまたはCSV形式でバックアップしてください。なお、本体験版およびカスタマイズに関する個別サポートは対象外です。
         </div>
       </div>
     </footer>
