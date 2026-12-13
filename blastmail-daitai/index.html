@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>顧客リスト分類・配信履歴＆開封管理表｜ブラストメール代替・動作体験版</title>
+    <title>顧客リスト分類・配信履歴＆開封管理表｜ブラストメール代替・Web体験版（UIサンプル）</title>
     <meta
       name="description"
-      content="ブラストメール代替として使える顧客リスト分類・配信履歴＆開封管理表のブラウザ完結・無料動作体験版です。"
+      content="ブラストメール代替として使える顧客リスト分類・配信履歴＆開封管理表のWeb体験版（UIサンプル・外部メール送信なし）です。"
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-area">
-          <span class="brand-badge">ブラストメール代替・無料体験版</span>
+          <span class="brand-badge">ブラストメール代替・Web体験版（UIサンプル）</span>
           <h1 class="brand-title">顧客リスト分類・配信履歴＆開封管理表</h1>
         </div>
         <div class="btn-row">
@@ -34,9 +34,13 @@
 
     <main class="app-main">
       <div class="notice-banner" role="note">
-        <strong>ご利用前の注意（体験版）：</strong>
-        本アプリは<strong>ブラウザ内完結</strong>で動作し、入力データは外部サーバーへ一切送信されません。
-        大量メールの高速一斉送信エンジン自体は含みませんが、顧客リスト分類・配信履歴・開封率／クリック率の振り返り台帳としてすぐにお試しいただけます。
+        <strong>Web体験版（UIサンプル）・外部メール送信なし：</strong>
+        この画面はソースコードを入手して使う際の<strong>UI（管理画面）サンプル</strong>です。公開Webページのため安全上、外部へのメール送信やAPIキー入力は行えず、入力データはブラウザ内（localStorage）だけに保存されます。
+        <strong
+          >実際に自分の環境から予約一斉メール配信まで動かしたい場合は、無料配布ソースコードに同梱の
+          <code>mail-delivery-gas.gs</code>（Googleスプレッドシート＋GAS：GmailApp無料枠／Resend
+          API対応）と設定手順書（<code>README.md</code>）をご利用ください。</strong
+        >
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">
