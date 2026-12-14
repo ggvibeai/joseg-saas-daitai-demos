@@ -152,8 +152,10 @@
   function renderSelects() {
     const filterSel = document.getElementById("filter-segment")
     const formSel = document.getElementById("f-segment")
+    const composeSel = document.getElementById("c-segment")
     const prevF = filterSel.value
     const prevM = formSel.value
+    const prevC = composeSel ? composeSel.value : ""
 
     filterSel.innerHTML =
       `<option value="">すべての顧客リスト</option>` +
@@ -163,9 +165,18 @@
     formSel.innerHTML = state.segments
       .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`)
       .join("")
+    if (composeSel) {
+      composeSel.innerHTML = state.segments
+        .map(
+          (s) =>
+            `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}（${Number(s.count) || 0}件）</option>`,
+        )
+        .join("")
+    }
 
     if (prevF) filterSel.value = prevF
     if (prevM) formSel.value = prevM
+    if (composeSel && prevC) composeSel.value = prevC
   }
 
   function renderKPIs() {
@@ -472,6 +483,70 @@
     renderAll()
     showToast("全データを初期化しました")
   })
+
+  const composeScheduleEl = document.getElementById("c-schedule")
+  if (composeScheduleEl) {
+    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000)
+    const pad = (n) => String(n).padStart(2, "0")
+    composeScheduleEl.value = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T10:00`
+  }
+
+  const composePreviewBtn = document.getElementById("btn-compose-preview")
+  if (composePreviewBtn) {
+    composePreviewBtn.addEventListener("click", () => {
+      const fromName = document.getElementById("c-from-name").value.trim() || "送信者未設定"
+      const fromEmail = document.getElementById("c-from-email").value.trim() || "info@example.co.jp"
+      const provider = document.getElementById("c-provider").value
+      const deliveryType = document.getElementById("c-delivery-type").value
+      const seg = getSegment(document.getElementById("c-segment").value)
+      const schedule =
+        document.getElementById("c-schedule").value.replace("T", " ") || "即時（デモ）"
+      const replaceVars = (txt) =>
+        txt.replace(/\{\{会社名\}\}/g, "株式会社テスト商事").replace(/\{\{氏名\}\}/g, "山田 太郎")
+      const subject = replaceVars(document.getElementById("c-subject").value)
+      const body = replaceVars(document.getElementById("c-body").value)
+
+      document.getElementById("compose-preview-meta").textContent =
+        `送信元：${fromName} <${fromEmail}> ／ 方式：${provider} ／ 種別：${deliveryType} ／ 対象：${seg ? `${seg.name}（${seg.count}件）` : "未選択"} ／ 予約：${schedule}`
+      document.getElementById("compose-preview-subject").textContent = `件名：${subject}`
+      document.getElementById("compose-preview-body").textContent = body
+      document.getElementById("compose-preview-box").classList.remove("hidden")
+      showToast("差し込みプレビューを表示しました（実送信なし）")
+    })
+  }
+
+  const composeFormEl = document.getElementById("compose-form")
+  if (composeFormEl) {
+    composeFormEl.addEventListener("submit", (e) => {
+      e.preventDefault()
+      const subject = document.getElementById("c-subject").value.trim()
+      if (!subject) return
+      const segmentId = document.getElementById("c-segment").value
+      const seg = getSegment(segmentId)
+      const scheduleVal = document.getElementById("c-schedule").value
+      const dateStr = scheduleVal ? scheduleVal.slice(0, 10) : new Date().toISOString().slice(0, 10)
+      const fromName = document.getElementById("c-from-name").value.trim() || "広報担当"
+      const provider = document.getElementById("c-provider").value
+      const deliveryType = document.getElementById("c-delivery-type").value
+
+      state.campaigns.unshift({
+        id: `c-${Date.now()}`,
+        subject,
+        segmentId,
+        status: "予約中",
+        date: dateStr,
+        owner: fromName,
+        sent: seg ? Number(seg.count) || 0 : 0,
+        opened: 0,
+        clicked: 0,
+        memo: `【配信設定デモ】方式：${provider} ／ 種別：${deliveryType}（実送信は配布GAS側から実行）`,
+      })
+      saveState()
+      renderAll()
+      switchTab("list")
+      showToast("予約中として配信履歴へ登録しました（デモ・実送信なし）")
+    })
+  }
 
   resetForm()
   renderAll()

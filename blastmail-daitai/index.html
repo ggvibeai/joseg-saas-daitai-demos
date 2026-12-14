@@ -47,6 +47,9 @@
         <button type="button" class="tab-btn active" data-tab="list" aria-selected="true">
           📨 配信履歴・開封率
         </button>
+        <button type="button" class="tab-btn" data-tab="compose" aria-selected="false">
+          ✉️ 配信作成・予約設定
+        </button>
         <button type="button" class="tab-btn" data-tab="form" aria-selected="false">
           ➕ 配信記録の登録・編集
         </button>
@@ -101,6 +104,140 @@
           </div>
 
           <div class="item-list" id="campaign-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 1.5: 配信作成・予約設定 -->
+      <section class="tab-panel hidden" id="panel-compose" data-panel="compose">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">✉️ メール配信作成・予約設定（UIサンプル）</h2>
+              <p class="card-sub">
+                送信元・配信方式・宛先リスト・予約日時・本文を設定し、差し込みプレビューと予約登録を試せます（※公開デモのため実際の外部メール送信は行いません）。
+              </p>
+            </div>
+          </div>
+
+          <form id="compose-form" class="form-grid">
+            <div class="form-field">
+              <label for="c-from-name">送信者名</label>
+              <input
+                type="text"
+                id="c-from-name"
+                value="株式会社サンプル 広報担当"
+                placeholder="例：株式会社〇〇 広報担当"
+              />
+            </div>
+            <div class="form-field">
+              <label for="c-from-email">送信元メールアドレス（独自ドメイン推奨）</label>
+              <input
+                type="email"
+                id="c-from-email"
+                value="info@example.co.jp"
+                placeholder="例：info@example.co.jp"
+              />
+            </div>
+            <div class="form-field">
+              <label for="c-provider">配信方式（配布コード設定先）</label>
+              <select id="c-provider">
+                <option value="Resend API（無料枠：1日100通／月3,000通）">
+                  Resend API（無料枠：1日100通／月3,000通）
+                </option>
+                <option value="Gmail（テスト・既存顧客向け：1日100通）">
+                  Gmail（テスト・既存顧客向け：1日100通）
+                </option>
+                <option value="Listmonk＋Amazon SES（大規模・1万通超向け）">
+                  Listmonk＋Amazon SES（大規模・1万通超向け）
+                </option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="c-delivery-type">配信種別</label>
+              <select id="c-delivery-type">
+                <option value="一斉配信（指定日時に予約送信）">
+                  一斉配信（指定日時に予約送信）
+                </option>
+                <option value="簡易ステップメール（登録1日後・3日後・7日後）">
+                  簡易ステップメール（登録1日後・3日後・7日後）
+                </option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="c-segment">宛先リスト（セグメント）</label>
+              <select id="c-segment"></select>
+            </div>
+            <div class="form-field">
+              <label for="c-schedule">配信予約日時</label>
+              <input type="datetime-local" id="c-schedule" />
+            </div>
+            <div class="form-field full">
+              <label for="c-subject">メール件名（{{会社名}}・{{氏名}} の差し込み可）</label>
+              <input
+                type="text"
+                id="c-subject"
+                required
+                value="【ご案内】{{会社名}} {{氏名}}様へ｜来月の業務改善チェックシート配布"
+              />
+            </div>
+            <div class="form-field full">
+              <label for="c-body">メール本文</label>
+              <textarea id="c-body" rows="7" required>
+{{会社名}}
+{{氏名}} 様
+
+いつもお世話になっております。株式会社サンプルの広報担当です。
+先月のアンケートでご要望が多かった「業務サブスク見直しチェックシート」をまとめましたのでお送りします。
+
+▼ 資料の閲覧はこちら
+https://example.co.jp/checklist
+
+※配信停止をご希望の場合は、本メールへ「配信停止」とご返信ください。
+発行元：株式会社サンプル（東京都〇〇区〇〇 1-2-3）</textarea
+              >
+            </div>
+            <div class="form-field full">
+              <div class="btn-row">
+                <button type="button" class="btn" id="btn-compose-preview">
+                  👀 差し込みプレビューを表示
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  📅 予約中として配信履歴へ登録（デモ）
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div
+            id="compose-preview-box"
+            class="hidden"
+            style="
+              margin-top: 1rem;
+              padding: 1rem;
+              border: 1px solid #cbd5e1;
+              border-radius: 8px;
+              background: #f8fafc;
+            "
+          >
+            <div style="font-weight: 700; margin-bottom: 0.5rem">
+              👀 差し込みプレビュー（テスト宛先：株式会社テスト商事 山田 太郎 様）
+            </div>
+            <div
+              id="compose-preview-meta"
+              style="font-size: 0.85rem; color: #475569; margin-bottom: 0.6rem"
+            ></div>
+            <div id="compose-preview-subject" style="font-weight: 700; margin-bottom: 0.5rem"></div>
+            <pre
+              id="compose-preview-body"
+              style="
+                white-space: pre-wrap;
+                font-family: inherit;
+                font-size: 0.9rem;
+                margin: 0;
+                line-height: 1.6;
+              "
+            ></pre>
+          </div>
         </div>
       </section>
 
