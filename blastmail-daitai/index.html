@@ -44,11 +44,11 @@
       </div>
 
       <nav class="tab-nav" aria-label="画面切り替え">
-        <button type="button" class="tab-btn active" data-tab="list" aria-selected="true">
-          📨 配信履歴・開封率
+        <button type="button" class="tab-btn active" data-tab="compose" aria-selected="true">
+          ✉️ メール作成・予約送信
         </button>
-        <button type="button" class="tab-btn" data-tab="compose" aria-selected="false">
-          ✉️ 配信作成・予約設定
+        <button type="button" class="tab-btn" data-tab="list" aria-selected="false">
+          📨 配信履歴・開封率
         </button>
         <button type="button" class="tab-btn" data-tab="form" aria-selected="false">
           ➕ 配信記録の登録・編集
@@ -62,7 +62,7 @@
       </nav>
 
       <!-- Tab 1 -->
-      <section class="tab-panel" id="panel-list" data-panel="list">
+      <section class="tab-panel hidden" id="panel-list" data-panel="list">
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-label">登録配信数</div>
@@ -108,7 +108,7 @@
       </section>
 
       <!-- Tab 1.5: 配信作成・予約設定 -->
-      <section class="tab-panel hidden" id="panel-compose" data-panel="compose">
+      <section class="tab-panel" id="panel-compose" data-panel="compose">
         <div class="card">
           <div class="card-header">
             <div>
